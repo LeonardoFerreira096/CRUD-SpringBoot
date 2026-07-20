@@ -40,3 +40,4 @@ public class ProdutoController {
        produtoService.deletarProduto(id);
     }
 }
+                                    

@@ -1,5 +1,6 @@
 package com.example.crud_produtos.service;
 
+import com.example.crud_produtos.exception.ProdutoNotFoundException;
 import com.example.crud_produtos.model.Produto;
 import com.example.crud_produtos.repository.ProdutoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,7 @@ public class ProdutoService {
     }
 
     public Produto buscarProdutoPorId(Long id) {
-        return produtoRepository.findById(id).orElseThrow();
+        return produtoRepository.findById(id).orElseThrow(() -> new ProdutoNotFoundException(id));
     }
 
     public void deletarProduto(Long id){
